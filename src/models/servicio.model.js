@@ -8,7 +8,7 @@ const servicioSchema = new Schema({
   },
   descripcion: {
     type: String,
-    enum: ['Asistencia', 'Entretenimento', 'Autonomía', 'Educación'],
+    enum: ['Asistencia', 'Entretenimiento', 'Autonomía', 'Educación'],
     required: true,
     maxLength: 100
   },
