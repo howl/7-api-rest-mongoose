@@ -8,7 +8,7 @@ const servicioSchema = new Schema({
   },
   descripcion: {
     type: String,
-    enum: ['Asistencia', 'Entretenimiento', 'Autonomía', 'Educación'],
+    enum: ["Asistencia", "Entretenimiento", "Autonomía", "Educación"],
     required: true,
     maxLength: 100
   },
@@ -24,4 +24,4 @@ const servicioSchema = new Schema({
   }
 });
 
-module.exports = model('Servicios', servicioSchema);
+module.exports = model("servicios", servicioSchema);
