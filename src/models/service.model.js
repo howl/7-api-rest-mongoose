@@ -27,4 +27,4 @@ const serviceSchema = new Schema({
   }
 });
 
-module.exports = model("servicies", serviceSchema);
+module.exports = model("servicios", serviceSchema);
