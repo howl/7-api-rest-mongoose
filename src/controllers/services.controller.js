@@ -14,7 +14,7 @@ const getServices = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: "Error getting services",
+      msg: "Server error getting services",
     });
   }
 };
@@ -43,7 +43,7 @@ const getServiceById = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: `Error trying to find service with id ${serviceId}`
+      msg: `Server error trying to find service with id ${serviceId}`
     });
   }
 };
@@ -64,7 +64,7 @@ const addService = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: "Error creating the service"
+      msg: "Server error creating the service"
     });
   }
 };
@@ -97,7 +97,7 @@ const updateServiceById = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: `Error trying to update service with id ${serviceId}`
+      msg: `Server error trying to update service with id ${serviceId}`
     });
   }
 };
