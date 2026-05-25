@@ -1,3 +1,5 @@
+const Servicio = require("../models/servicio.model");
+
 const getServices = (req, res) => {
   res.status(405).json(
     {
@@ -14,12 +16,25 @@ const getServiceById = (req, res) => {
   );
 };
 
-const addService = (req, res) => {
-  res.status(405).json(
-    {
-      msg: "Unimplemented endpoint"
-    }
-  );
+const addService = async (req, res) => {
+  try {
+    const servicioInstanciado = new Servicio(req.body);
+
+    const resp = await servicioInstanciado.save();
+
+    res.status(201).json({
+      ok: true,
+      msg: 'Service created'
+    });
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      ok: false,
+      msg: 'Error creating the service',
+      resp
+    });
+  }
 };
 
 const updateServiceById = (req, res) => {
