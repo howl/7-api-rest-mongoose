@@ -25,8 +25,13 @@ const getServiceById = async (req, res) => {
   try {
     const service = await Service.findById(serviceId);
 
-    if (!service)
-      throw 'Service not found';
+    if (!service) {
+      res.status(404).json({
+        ok: false,
+        msg: `Service with id ${serviceId} not found`
+      });
+      return;
+    }
 
     res.status(200).json({
       ok: true,
@@ -38,7 +43,7 @@ const getServiceById = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: `Error, service with ${serviceId} not found`
+      msg: `Error trying to find service with id ${serviceId}`
     });
   }
 };
