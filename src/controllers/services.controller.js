@@ -1,13 +1,13 @@
-const Servicio = require("../models/service.model");
+const Service = require("../models/service.model");
 
 const getServices = async (req, res) => {
   try {
-    const resp = await Servicio.find();
+    const services = await Service.find();
 
     res.status(200).json({
       ok: true,
       msg: "Getting services",
-      data: resp
+      data: services
     });
   } catch (error) {
     console.log(error);
@@ -29,14 +29,14 @@ const getServiceById = (req, res) => {
 
 const addService = async (req, res) => {
   try {
-    const servicioInstanciado = new Servicio(req.body);
+    const newService = new Service(req.body);
 
-    const resp = await servicioInstanciado.save();
+    const resp = await newService.save();
 
     res.status(201).json({
       ok: true,
       msg: "Service created",
-      data: servicioInstanciado
+      data: newService
     });
   } catch (error) {
     console.log(error);
