@@ -6,7 +6,7 @@ const getServices = async (req, res) => {
 
     res.status(200).json({
       ok: true,
-      msg: 'Getting services',
+      msg: "Getting services",
       data: resp
     });
   } catch (error) {
@@ -14,7 +14,7 @@ const getServices = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: 'Error getting services',
+      msg: "Error getting services",
     });
   }
 };
@@ -35,7 +35,7 @@ const addService = async (req, res) => {
 
     res.status(201).json({
       ok: true,
-      msg: 'Service created',
+      msg: "Service created",
       data: servicioInstanciado
     });
   } catch (error) {
@@ -43,7 +43,7 @@ const addService = async (req, res) => {
 
     res.status(500).json({
       ok: false,
-      msg: 'Error creating the service',
+      msg: "Error creating the service"
     });
   }
 };
