@@ -19,12 +19,28 @@ const getServices = async (req, res) => {
   }
 };
 
-const getServiceById = (req, res) => {
-  res.status(405).json(
-    {
-      msg: "Unimplemented endpoint"
-    }
-  );
+const getServiceById = async (req, res) => {
+  const serviceId = req.params.id;
+
+  try {
+    const service = await Service.findById(serviceId);
+
+    if (!service)
+      throw 'Service not found';
+
+    res.status(200).json({
+      ok: true,
+      msg: "Service found",
+      data: service
+    });
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      ok: false,
+      msg: `Error, service with ${serviceId} not found`
+    });
+  }
 };
 
 const addService = async (req, res) => {
