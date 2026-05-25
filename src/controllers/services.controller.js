@@ -102,12 +102,33 @@ const updateServiceById = async (req, res) => {
   }
 };
 
-const deleteServiceById = (req, res) => {
-  res.status(405).json(
-    {
-      msg: "Unimplemented endpoint"
+const deleteServiceById = async (req, res) => {
+  const serviceId = req.params.id;
+
+  try {
+    const deletedService = await Service.findByIdAndDelete(serviceId);
+
+    if (!deletedService) {
+      res.status(404).json({
+        ok: false,
+        msg: `Service with id ${serviceId} not found`
+      });
+      return;
     }
-  );
+
+    res.status(200).json({
+      ok: true,
+      msg: `Service with id ${serviceId} deleted`,
+      data: deletedService
+    });
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      ok: false,
+      msg: `Server error trying to delete service with id ${serviceId}`
+    });
+  }
 };
 
 module.exports = {
