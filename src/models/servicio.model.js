@@ -3,17 +3,20 @@ const { Schema, model } = require("mongoose");
 const servicioSchema = new Schema({
   nombre: {
     type: String,
+    trim: true,
     required: true,
     maxLength: 20
   },
   descripcion: {
     type: String,
+    trim: true,
     enum: ["Asistencia", "Entretenimiento", "Autonomía", "Educación"],
     required: true,
     maxLength: 100
   },
   precio: {
     type: Number,
+    trim: true,
     required: true,
     min: 0,
     max: Infinity
