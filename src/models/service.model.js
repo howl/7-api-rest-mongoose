@@ -1,6 +1,6 @@
 const { Schema, model } = require("mongoose");
 
-const servicioSchema = new Schema({
+const serviceSchema = new Schema({
   nombre: {
     type: String,
     trim: true,
@@ -27,4 +27,4 @@ const servicioSchema = new Schema({
   }
 });
 
-module.exports = model("servicios", servicioSchema);
+module.exports = model("servicies", serviceSchema);

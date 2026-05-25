@@ -1,4 +1,4 @@
-const Servicio = require("../models/servicio.model");
+const Servicio = require("../models/service.model");
 
 const getServices = async (req, res) => {
   try {
