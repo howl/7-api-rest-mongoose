@@ -24,7 +24,8 @@ const addService = async (req, res) => {
 
     res.status(201).json({
       ok: true,
-      msg: 'Service created'
+      msg: 'Service created',
+      data: servicioInstanciado
     });
   } catch (error) {
     console.log(error);
